@@ -87,16 +87,26 @@ body {
 .sidebar-brand img { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; }
 .sidebar-brand .brand-fallback {
   font-weight: 800;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.4px;
   background: var(--gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.sidebar-brand .brand-name { font-weight: 700; font-size: 15px; }
+
+/* Make Nav Scrollable */
+.sidebar nav {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 -8px;
+  padding: 0 8px;
+  scrollbar-width: none; /* Firefox */
+}
+.sidebar nav::-webkit-scrollbar { display: none; /* Safari/Chrome */ }
 
 .nav-group { margin-top: 18px; }
+.nav-group:first-child { margin-top: 10px; }
 .nav-label {
   font-size: 10px;
   letter-spacing: 1.4px;
@@ -120,7 +130,21 @@ body {
   transition: background 0.16s, color 0.16s;
   -webkit-tap-highlight-color: transparent;
 }
-.nav-item .ico { width: 18px; height: 18px; flex: 0 0 18px; display: grid; place-items: center; opacity: 0.85; }
+
+/* New Bullet Icon */
+.nav-item .ico {
+  width: 18px;
+  flex: 0 0 18px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--violet);
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.nav-item:hover .ico, .nav-item.active .ico { opacity: 1; }
+
 .nav-item:hover { background: rgba(124, 108, 240, 0.08); color: var(--text-0); }
 .nav-item.active {
   background: linear-gradient(90deg, rgba(124, 108, 240, 0.22), rgba(124, 108, 240, 0.08));
@@ -556,7 +580,15 @@ select.input { appearance: none; -webkit-appearance: none; background-image: lin
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .sidebar { transform: translateX(calc(-100% - 20px)); }
+  /* Mobile full height sidebar drawer */
+  .sidebar {
+    top: 0; bottom: 0; left: 0; right: auto;
+    width: 280px;
+    border-radius: 0;
+    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-100%);
+  }
   .sidebar.open { transform: translateX(0); }
   .main { margin-left: 0; padding: 0 14px 32px; }
   .topbar { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
@@ -580,5 +612,8 @@ select.input { appearance: none; -webkit-appearance: none; background-image: lin
 
 /* Safe areas */
 @supports (padding: max(0px)) {
-  .sidebar { top: max(14px, env(safe-area-inset-top, 14px)); }
+  .sidebar { top: max(0px, env(safe-area-inset-top, 0px)); }
+  @media (min-width: 861px) {
+    .sidebar { top: max(14px, env(safe-area-inset-top, 14px)); }
+  }
 }

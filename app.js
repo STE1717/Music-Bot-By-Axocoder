@@ -408,7 +408,7 @@ async function viewOverview() {
         return wrap;
       })()),
     ]));
-    page('Apex Legends EU — Young Blood', clan.tag + ' · ' + (clan.location ? clan.location.name : 'Clan'), body);
+    page('Young Blood', clan.tag + ' · ' + (clan.location ? clan.location.name : 'Clan'), body);
   } catch (e) {
     page('Young Blood', 'Clan overview', el('div', { class: 'empty-state', text: e.message }));
   }

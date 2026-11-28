@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#07070f" />
+  <meta name="theme-color" content="#0b0b18" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Young Blood" />
-  <meta name="description" content="Young Blood — Clash of Clans clan dashboard." />
+  <meta name="description" content="Young Blood — Clash of Clans clan dashboard, player stats, war analytics." />
   <title>Young Blood · Clan Dashboard</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="logo.png" type="image/png" />
@@ -103,7 +103,7 @@
       </div>
     </aside>
 
-    <!-- SPECIFIC FIX: Custom class for drawer backdrop so it doesn't conflict with modals -->
+    <!-- FIX: Custom class for drawer backdrop so it doesn't blur the menu -->
     <div class="drawer-backdrop hidden" id="drawerBackdrop" style="display:none;" aria-hidden="true"></div>
 
     <!-- ============ MAIN ============ -->
@@ -129,13 +129,16 @@
           </button>
           <button class="btn btn-primary" id="loginBtn">Login with Discord</button>
         </div>
+        <!-- notification panel is injected here -->
         <div id="notifHost" style="position:relative;"></div>
       </div>
 
+      <!-- ============ VIEW CONTAINER ============ -->
       <div id="view" role="main" aria-live="polite"></div>
     </main>
   </div>
 
+  <!-- modal host -->
   <div id="modalHost"></div>
 
   <script src="app.js"></script>
